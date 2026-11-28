@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#176b3a">
+<title>Controle de Lanches | IF Goiano</title>
+
+<style>
+:root {
+    --green: #176b3a;
+    --dark-green: #10542c;
+    --light-green: #e9f5ed;
+    --red: #c83b42;
+    --background: #f4f7f5;
+    --white: #fff;
+    --text: #24352b;
+    --muted: #718078;
+    --border: #e1e9e3;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+.login-screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-card {
+    background: white;
+    width: 100%;
+    max-width: 400px;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 8px 35px #163c2212;
+}
+
+.login-logo {
+    width: 60px;
+    height: 60px;
+    background: var(--light-green);
+    color: var(--green);
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    margin-bottom: 22px;
+}
+
+.login-card h1 {
+    font-size: 24px;
+    margin-bottom: 9px;
+}
+
+.login-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+
+header {
+    background: var(--green);
+    color: white;
+    padding: 22px 6%;
+    border-bottom: 4px solid var(--red);
+}
+
+.header-content {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-icon {
+    font-size: 30px;
+}
+
+.brand h1 {
+    font-size: 19px;
+}
+
+.brand p {
+    font-size: 12px;
+    margin-top: 5px;
+    opacity: .85;
+}
+
+.logout-btn {
+    color: white;
+    background: transparent;
+    border: 1px solid #ffffff70;
+    padding: 10px 14px;
+    border-radius: 8px;
+}
+main {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.welcome {
+    margin-bottom: 24px;
+}
+
+.welcome h2 {
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.welcome p {
+    color: var(--muted);
+    font-size: 14px;
+}
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.stat-card span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 31px;
+    margin-top: 12px;
+}
+
+.green-value {
+    color: var(--green);
+}
+
+.red-value {
+    color: var(--red);
+}
+.panel {
+    background: white;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    margin-bottom: 22px;
+}
+
+.panel h3 {
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
+.field label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    background: white;
+}
+
+input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px #176b3a15;
+}
+
+.primary-btn {
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 13px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.primary-btn:hover {
+    background: var(--dark-green);
+}
+
+.primary-btn:disabled {
+    background: #9ca9a0;
+    cursor: not-allowed;
+}
+
+.full-btn {
+    width: 100%;
+}
+
+.danger-btn {
+    background: #fff0f0;
+    color: var(--red);
+    border: 1px solid #f1d3d3;
+    padding: 9px 12px;
+    border-radius: 7px;
+}
+
+.small-btn {
+    padding: 7px 10px;
+    font-size: 12px;
+}
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.progress-track {
+    height: 12px;
+    background: #edf1ee;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: var(--green);
+    border-radius: 20px;
+    transition: width .3s;
+}
+.status {
+    display: none;
+    padding: 11px 14px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 13px;
+}
+
+.status.success {
+    display: block;
+    color: var(--dark-green);
+    background: var(--light-green);
+}
+
+.status.error {
+    display: block;
+    color: #a5262d;
+    background: #fff0f0;
+}
+
+.status.warning {
+    display: block;
+    color: #825c10;
+    background: #fff7df;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 450px;
+}
+
+th, td {
+    text-align: left;
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+th {
+    color: var(--muted);
+    background: #f8faf8;
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 30px;
+}
+
+.footer-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 25px;
+}
+@media (max-width: 650px) {
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 17px;
+    }
+
+    .stat-card strong {
+        font-size: 26px;
+        margin-top: 7px;
+    }
+
+    .header-content {
+        align-items: flex-start;
+    }
+
+    .brand h1 {
+        font-size: 16px;
+    }
+
+    .logout-btn {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .welcome h2 {
+        font-size: 21px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<section class="login-screen" id="loginScreen">
+
+    <div class="login-card">
+
+        <div class="login-logo">🍎</div>
+
+        <h1>Controle de Lanches</h1>
+
+        <p>
+            Área restrita ao responsável pela distribuição
+            de lanches do IF Goiano.
+        </p>
+
+        <form id="loginForm">
+
+            <div class="field">
+                <label for="password">Senha de acesso</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Digite sua senha"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <div id="loginError" class="status"></div>
+
+            <button class="primary-btn full-btn" type="submit">
+                Entrar no sistema
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+<div id="application" class="hidden">
+
+    <header>
+
+        <div class="header-content">
+
+            <div class="brand">
+
+                <div class="brand-icon">🍎</div>
+
+                <div>
+                    <h1>Controle de Distribuição</h1>
+                    <p>Instituto Federal Goiano</p>
+                </div>
+
+            </div>
+
+            <button class="logout-btn" id="logoutBtn">
+                Sair do sistema
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <div class="welcome">
+            <h2>Painel de distribuição</h2>
+            <p>
+                Gerencie os lanches e acompanhe as retiradas
+                dos estudantes.
+            </p>
+        </div>
+
+        <section class="panel" id="setupPanel">
+
+            <h3>Configurar distribuição</h3>
+
+            <form id="setupForm">
+
+                <div class="field">
+
+                    <label for="totalInput">
+                        Quantidade total de lanches
+                    </label>
+
+                    <input
+                        type="number"
+                        id="totalInput"
+                        min="1"
+                        step="1"
+                        placeholder="Exemplo: 150"
+                        required
+                    >
+
+                </div>
+
+                <button class="primary-btn" type="submit">
+                    Iniciar distribuição
+                </button>
+
+            </form>
+
+        </section>
+
+        <section id="dashboard" class="hidden">
+
+
+            <!-- INDICADORES -->
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <span>Total de lanches</span>
+                    <strong id="totalCount">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Estudantes atendidos</span>
+                    <strong id="distributedCount"
+                            class="green-value">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Lanches disponíveis</span>
+                    <strong id="remainingCount"
+                            class="red-value">0</strong>
+                </div>
+
+            </div>
+
+
+            <!-- PROGRESSO -->
+
+            <section class="panel">
+
+                <h3>Progresso da distribuição</h3>
+
+                <div class="progress-info">
+
+                    <span>Distribuição realizada</span>
+
+                    <strong id="percentage">0%</strong>
+
+                </div>
+
+                <div class="progress-track">
+
+                    <div class="progress-bar" id="progressBar"></div>
+
+                </div>
+
+            </section>
+
+            <section class="panel">
+
+                <h3>Registrar retirada de lanche</h3>
+
+                <div id="message" class="status"></div>
+
+                <form id="registerForm">
+
+                    <div class="field">
+
+                        <label for="registration">
+                            Número de matrícula do estudante
+                        </label>
+
+                        <input
+                            type="text"
+                            id="registration"
+                            placeholder="Digite a matrícula"
+                            autocomplete="off"
+                            required
+                        >
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="primary-btn full-btn"
+                        id="registerBtn"
+                    >
+                        + Confirmar retirada
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- HISTÓRICO -->
+
+            <section class="panel">
+
+                <h3>Histórico de retiradas</h3>
+
+                <div class="field">
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Pesquisar matrícula..."
+                    >
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Matrícula</th>
+                                <th>Horário</th>
+                                <th>Ação</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recordsTable">
+
+                            <tr>
+                                <td colspan="3" class="empty">
+                                    Nenhuma retirada registrada.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <section class="panel">
+
+                <h3>Gerenciamento</h3>
+
+                <div class="footer-actions">
+
+                    <button class="danger-btn" id="resetBtn">
+                        Reiniciar distribuição
+                    </button>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        Controle de Distribuição de Lanches · IF Goiano
+        <br><br>
+        Sistema desenvolvido para fins acadêmicos.
+    </footer>
+
+</div>
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    "use strict";
+
+    /* CONFIGURAÇÕES */
+
+    const ACCESS_PIN = "2468";
+
+    const STORAGE_KEY = "ifgoiano_controle_lanches_v2";
+
+
+    const loginScreen = document.getElementById("loginScreen");
+    const application = document.getElementById("application");
+
+    const loginForm = document.getElementById("loginForm");
+    const passwordInput = document.getElementById("password");
+    const loginError = document.getElementById("loginError");
+
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    const setupForm = document.getElementById("setupForm");
+    const totalInput = document.getElementById("totalInput");
+
+    const setupPanel = document.getElementById("setupPanel");
+    const dashboard = document.getElementById("dashboard");
+
+    const registerForm = document.getElementById("registerForm");
+    const registrationInput = document.getElementById("registration");
+
+    const registerBtn = document.getElementById("registerBtn");
+
+    const searchInput = document.getElementById("searchInput");
+    const recordsTable = document.getElementById("recordsTable");
+
+    const message = document.getElementById("message");
+
+    let data = loadData();
+
+    function loadData() {
+
+        try {
+
+            const saved = localStorage.getItem(STORAGE_KEY);
+
+            if (!saved) return null;
+
+            const parsed = JSON.parse(saved);
+
+            if (
+                !parsed ||
+                !Number.isSafeInteger(parsed.total) ||
+                parsed.total < 1 ||
+                !Array.isArray(parsed.records)
+            ) {
+                return null;
+            }
+
+            const validRecords = parsed.records.filter(record =>
+                record &&
+                typeof record.registration === "string" &&
+                typeof record.date === "string"
+            );
+
+            const unique = new Set(
+                validRecords.map(record => record.registration)
+            );
+
+            if (
+                unique.size !== validRecords.length ||
+                validRecords.length > parsed.total
+            ) {
+                return null;
+            }
+
+            return {
+                total: parsed.total,
+                records: validRecords,
+                startedAt: parsed.startedAt || null
+            };
+
+        } catch (error) {
+
+            console.error("Erro ao carregar dados:", error);
+            return null;
+
+        }
+
+    }
+
+
+    function saveData() {
+
+        try {
+
+            if (data === null) {
+                localStorage.removeItem(STORAGE_KEY);
+            } else {
+                localStorage.setItem(
+                    STORAGE_KEY,
+                    JSON.stringify(data)
+                );
+            }
+
+            return true;
+
+        } catch (error) {
+
+            console.error("Erro ao salvar:", error);
+
+            alert(
+                "Não foi possível salvar os dados. " +
+                "Verifique o armazenamento do navegador."
+            );
+
+            return false;
+
+        }
+
+    }
+
+    function showLoginError(text) {
+
+        loginError.textContent = text;
+        loginError.className = "status error";
+
+    }
+
+
+    function openApplication() {
+
+        loginScreen.classList.add("hidden");
+
+        application.classList.remove("hidden");
+
+        passwordInput.value = "";
+
+        render();
+
+    }
+
+
+    loginForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const password = passwordInput.value.trim();
+
+        if (password === ACCESS_PIN) {
+
+            sessionStorage.setItem(
+                "ifgoiano_authenticated",
+                "true"
+            );
+
+            loginError.textContent = "";
+            loginError.className = "status";
+
+            openApplication();
+
+        } else {
+
+            showLoginError(
+                "Senha incorreta. Verifique e tente novamente."
+            );
+
+            passwordInput.value = "";
+            passwordInput.focus();
+
+        }
+
+    });
+
+
+    logoutBtn.addEventListener("click", function() {
+
+        sessionStorage.removeItem("ifgoiano_authenticated");
+
+        application.classList.add("hidden");
+
+        loginScreen.classList.remove("hidden");
+
+        passwordInput.value = "";
+
+        passwordInput.focus();
+
+    });
+
+    if (
+        sessionStorage.getItem("ifgoiano_authenticated") === "true"
+    ) {
+
+        openApplication();
+
+    } else {
+
+        loginScreen.classList.remove("hidden");
+        application.classList.add("hidden");
+
+    }
+
+    setupForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const total = Number(totalInput.value);
+
+        if (
+            !Number.isSafeInteger(total) ||
+            total < 1
+        ) {
+
+            alert("Informe uma quantidade inteira maior que zero.");
+
+            return;
+
+        }
+
+
+        if (data !== null) {
+
+            const confirmed = confirm(
+                "Já existe uma distribuição registrada. " +
+                "Deseja iniciar uma nova e apagar os registros anteriores?"
+            );
+
+            if (!confirmed) return;
+
+        }
+
+
+        data = {
+
+            total: total,
+
+            records: [],
+
+            startedAt: new Date().toISOString()
+
+        };
+
+
+        if (!saveData()) {
+
+            data = null;
+
+            return;
+
+        }
+
+
+        totalInput.value = "";
+
+        showMessage(
+            "Distribuição iniciada com sucesso!",
+            "success"
+        );
+
+        render();
+
+    });
+
+    registerForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+
+        if (!data) {
+
+            showMessage(
+                "Configure a distribuição antes de registrar.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        const registration = registrationInput.value
+            .trim()
+            .toUpperCase();
+
+
+        if (!registration) {
+
+            showMessage(
+                "Informe a matrícula do estudante.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        if (data.records.length >= data.total) {
+
+            showMessage(
+                "Todos os lanches já foram distribuídos!",
+                "warning"
+            );
+
+            return;
+
+        }
+
+        const duplicated = data.records.some(record =>
+            record.registration === registration
+        );
+
+
+        if (duplicated) {
+
+            showMessage(
+                "Esta matrícula já retirou um lanche!",
+                "error"
+            );
+
+            registrationInput.focus();
+
+            return;
+
+        }
+
+
+        const record = {
+
+            registration: registration,
+
+            date: new Date().toISOString()
+
+        };
+
+
+        data.records.push(record);
+
+
+        if (!saveData()) {
+
+            data.records.pop();
+
+            return;
+
+        }
+
+        registrationInput.focus();
+
+    });
+
+    function showMessage(text, type) {
+        message.textContent = text;
+        message.className = "status " + type;
+    }
+
+    function render() {
+
+        if (!data) {
+            setupPanel.classList.remove("hidden");
+            dashboard.classList.add("hidden");
+            return;
+        }
+
+        setupPanel.classList.add("hidden");
+        dashboard.classList.remove("hidden");
+
+        const distributed = data.records.length;
+        const remaining = Math.max(0, data.total - distributed);
+        const percentage = data.total > 0
+            ? Math.round((distributed / data.total) * 100)
+            : 0;
+
+        document.getElementById("totalCount").textContent = data.total;
+        document.getElementById("distributedCount").textContent = distributed;
+        document.getElementById("remainingCount").textContent = remaining;
+        document.getElementById("percentage").textContent = percentage + "%";
+        document.getElementById("progressBar").style.width = percentage + "%";
+
+        registerBtn.disabled = remaining === 0;
+        registerBtn.textContent = remaining === 0
+            ? "Distribuição encerrada"
+            : "+ Confirmar retirada";
+
+        renderRecords();
+    }
+
+
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, function(character) {
+            const entities = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            };
+            return entities[character];
+        });
+    }
+
+
+    function renderRecords() {
+
+        const term = searchInput.value.trim().toUpperCase();
+
+        const filtered = data.records
+            .map((record, index) => ({ record, index }))
+            .filter(item =>
+                item.record.registration.toUpperCase().includes(term)
+            )
+            .reverse();
+
+        if (filtered.length === 0) {
+            recordsTable.innerHTML = `
+                <tr>
+                    <td colspan="3" class="empty">
+                        ${term
+                            ? "Nenhum resultado encontrado."
+                            : "Nenhuma retirada registrada."}
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        recordsTable.innerHTML = filtered.map(item => {
+            const date = new Date(item.record.date);
+            const formattedDate = Number.isNaN(date.getTime())
+                ? "Data indisponível"
+                : date.toLocaleString("pt-BR");
+
+            return `
+                <tr>
+                    <td>${escapeHTML(item.record.registration)}</td>
+                    <td>${escapeHTML(formattedDate)}</td>
+                    <td>
+                        <button
+                            type="button"
+                            class="danger-btn small-btn"
+                            data-delete-index="${item.index}">
+                            Excluir
+                        </button>
+                    </td>
+                </tr>
+            `;
+        }).join("");
+    }
+
+
+    recordsTable.addEventListener("click", function(event) {
+        const button = event.target.closest("[data-delete-index]");
+
+        if (!button) return;
+
+        const index = Number(button.dataset.deleteIndex);
+
+        if (!Number.isInteger(index) || index < 0 || index >= data.records.length) {
+            return;
+        }
+
+        const confirmed = confirm(
+            "Deseja realmente excluir esta retirada? " +
+            "O lanche voltará a ficar disponível."
+        );
+
+        if (!confirmed) return;
+
+        data.records.splice(index, 1);
+
+        if (!saveData()) {
+            return;
+        }
+
+        showMessage("Retirada excluída com sucesso.", "success");
+        render();
+    });
+
+
+    searchInput.addEventListener("input", renderRecords);
+
+    document.getElementById("resetBtn").addEventListener("click", function() {
+
+        if (!data) return;
+
+        const confirmed = confirm(
+            "Tem certeza de que deseja reiniciar a distribuição? " +
+            "Todos os registros atuais serão apagados."
+        );
+
+        if (!confirmed) return;
+
+        data = null;
+
+        if (!saveData()) {
+            return;
+        }
+
+        searchInput.value = "";
+        message.textContent = "";
+        message.className = "status";
+
+        setupPanel.classList.remove("hidden");
+        dashboard.classList.add("hidden");
+
+        showMessage(
+            "Distribuição reiniciada. Informe a nova quantidade de lanches.",
+            "success"
+        );
+    });
+
+});
+</script>
+
+</body>
+</html>
